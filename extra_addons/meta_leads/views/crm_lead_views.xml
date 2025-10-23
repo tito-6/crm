@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Add Meta fields to the CRM Lead form -->
+    <record id="view_crm_lead_form_meta" model="ir.ui.view">
+        <field name="name">crm.lead.form.meta</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_form_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Meta Lead">
+                    <group>
+                        <field name="meta_leadgen_id" readonly="1"/>
+                        <field name="meta_page_id" readonly="1"/>
+                        <field name="meta_form_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="meta_raw_payload" widget="text" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dedicated action and menu to show only Meta leads -->
+    <record id="action_crm_lead_meta" model="ir.actions.act_window">
+        <field name="name">Meta Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,tree,form,pivot,graph,calendar,activity</field>
+        <field name="domain">[("meta_leadgen_id","!=",False)]</field>
+        <field name="context">{"search_default_my_leads": 0}</field>
+    </record>
+
+</odoo>

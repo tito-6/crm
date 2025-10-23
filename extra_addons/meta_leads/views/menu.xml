@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Top-level app menu -->
+    <menuitem id="menu_meta_leads_root" name="Meta Leads" sequence="25" groups="base.group_user"/>
+
+    <!-- Entries -->
+    <menuitem id="menu_meta_leads_main" name="Leads" parent="menu_meta_leads_root" action="action_crm_lead_meta" sequence="10"/>
+
+    <menuitem id="menu_meta_leads_config" name="Configuration" parent="menu_meta_leads_root" sequence="90"/>
+    <menuitem id="menu_meta_lead_mapping" name="Assignment Rules" parent="menu_meta_leads_config" action="action_meta_lead_mapping" sequence="10"/>
+
+    <!-- Shortcuts under CRM menu as well (optional) -->
+    <menuitem id="menu_meta_leads_under_crm" name="Meta Leads" parent="crm.menu_crm_root" action="action_crm_lead_meta" sequence="95"/>
+    <menuitem id="menu_meta_lead_mapping_under_crm" name="Meta Lead Assignment" parent="crm.crm_menu_config_lead" action="action_meta_lead_mapping" sequence="95"/>
+
+</odoo>

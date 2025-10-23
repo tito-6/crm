@@ -1,0 +1,4 @@
+﻿# Integration requirements
+python-dotenv==1.0.1
+google-ads==24.0.0
+facebook-business==14.0.0
